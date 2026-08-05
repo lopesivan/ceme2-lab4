@@ -1,0 +1,39 @@
+\documentclass[tikz,border=5pt]{standalone}
+
+\usepackage{tikz}
+\usepackage{circuitikz}
+\usetikzlibrary{shapes.geometric}
+
+\begin{document}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% https://circuit2tikz.tf.fau.de/designer/
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{tikzpicture}[transform shape]
+	% Paths, nodes and wires:
+	\node[shape=circle, xscale=-1, yscale=-1, draw, line width=1pt, minimum width=0.715cm] at (9.057, 5.889){};
+	\node[shape=circle, xscale=-1, yscale=-1, draw, line width=1pt, minimum width=0.715cm] at (9.087, 4.895){};
+	\node[shape=circle, draw, line width=1pt, minimum width=0.715cm] at (10.087, 5.889){};
+	\node[shape=circle, xscale=-1, yscale=-1, draw, line width=1pt, minimum width=0.715cm] at (12.087, 3.895){};
+	\node[shape=circle, xscale=-1, yscale=-1, draw, line width=1pt, minimum width=0.715cm] at (12.118, 2.925){};
+	\node[shape=circle, draw, line width=1pt, minimum width=0.715cm] at (11.087, 2.895){};
+	\node[shape=circle, xscale=-1, yscale=-1, draw, line width=1pt, minimum width=0.715cm] at (12.057, 5.882){};
+	\node[shape=circle, xscale=-1, yscale=-1, draw, line width=1pt, minimum width=0.715cm] at (9.057, 2.925){};
+	\draw (9.057, 2.925) -| (11.087, 2.895);
+	\node[shape=rectangle, minimum width=1.215cm, minimum height=0.62cm] at (10.072, 3.082){} node[anchor=north west, align=left, text width=0.827cm, inner sep=6pt] at (9.447, 3.41){\tiny Jumper};
+	\node[shape=rectangle, minimum width=0.715cm, minimum height=0.715cm] at (8.072, 5.867){} node[anchor=north west, align=left, text width=0.327cm, inner sep=6pt] at (7.697, 6.242){\Large A};
+	\node[shape=rectangle, minimum width=0.715cm, minimum height=0.715cm] at (13.072, 2.91){} node[anchor=north west, align=left, text width=0.327cm, inner sep=6pt] at (12.697, 3.285){\Large B};
+	\node[shape=rectangle, minimum width=0.715cm, minimum height=0.715cm] at (8.072, 2.91){} node[anchor=north west, align=left, text width=0.327cm, inner sep=6pt] at (7.697, 3.285){\Large F};
+	\node[shape=rectangle, minimum width=0.715cm, minimum height=0.715cm] at (13.072, 5.867){} node[anchor=north west, align=left, text width=0.327cm, inner sep=6pt] at (12.697, 6.242){\Large E};
+	\draw (5.072, 7.91) to[ammeter] (7.572, 7.91);
+	\draw[line width=0.7pt] (7.572, 7.91) -| (12.057, 5.882);
+	\draw (6, 6.5) to[voltmeter] (6.75, 6.5);
+	\draw (3, 7.906) to[battery1] (3, 5.906);
+	\draw[line width=0.7pt] (3, 5.906) -| (9.057, 5.889);
+	\path[draw={rgb,255:red,229;green,11;blue,11}, line width=0.7pt] (3, 7.906) -| (5.072, 7.91);
+	\draw[line width=0.7pt] (6, 6.5) -| (5.25, 0.75) -| (12.118, 2.925);
+	\draw[line width=0.7pt] (6.75, 6.5) -| (9.057, 5.889);
+\end{tikzpicture}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\end{document}
+
