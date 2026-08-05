@@ -1,0 +1,327 @@
+{
+    "version": "0.1",
+    "tikzSettings": {},
+    "components": [
+        {
+            "type": "ellipse",
+            "position": {
+                "x": 19.471,
+                "y": -434.645
+            },
+            "size": {
+                "x": 28.346456692913364,
+                "y": 28.346456692913392
+            }
+        },
+        {
+            "type": "ellipse",
+            "position": {
+                "x": 18.324,
+                "y": -397.424
+            },
+            "size": {
+                "x": 28.346456692913364,
+                "y": 28.346456692913392
+            }
+        },
+        {
+            "type": "ellipse",
+            "position": {
+                "x": 57.266,
+                "y": -434.645
+            },
+            "size": {
+                "x": 28.346456692913364,
+                "y": 28.346456692913392
+            }
+        },
+        {
+            "type": "ellipse",
+            "position": {
+                "x": 170.079,
+                "y": -321.26
+            },
+            "size": {
+                "x": 28.346456692913364,
+                "y": 28.346456692913392
+            }
+        },
+        {
+            "type": "ellipse",
+            "position": {
+                "x": 169.506,
+                "y": -284.038
+            },
+            "size": {
+                "x": 28.346456692913364,
+                "y": 28.346456692913392
+            }
+        },
+        {
+            "type": "ellipse",
+            "position": {
+                "x": 132.857,
+                "y": -282.891
+            },
+            "size": {
+                "x": 28.346456692913364,
+                "y": 28.346456692913392
+            }
+        },
+        {
+            "type": "ellipse",
+            "position": {
+                "x": 170.652,
+                "y": -434.645
+            },
+            "size": {
+                "x": 28.346456692913364,
+                "y": 28.346456692913392
+            }
+        },
+        {
+            "type": "ellipse",
+            "position": {
+                "x": 19.471,
+                "y": -282.891
+            },
+            "size": {
+                "x": 28.346456692913364,
+                "y": 28.346456692913392
+            }
+        },
+        {
+            "type": "wire",
+            "points": [
+                {
+                    "x": 18.898,
+                    "y": -283.465
+                },
+                {
+                    "x": 132.857,
+                    "y": -282.891
+                }
+            ],
+            "stroke": {
+                "width": "0.4pt"
+            },
+            "directions": [
+                "-|"
+            ]
+        },
+        {
+            "type": "rect",
+            "position": {
+                "x": 75.591,
+                "y": -292.913
+            },
+            "stroke": {
+                "opacity": 0
+            },
+            "size": {
+                "x": 47.244,
+                "y": 24.769
+            },
+            "text": {
+                "text": "Jumper",
+                "fontSize": "footnotesize",
+                "showPlaceholderText": true
+            }
+        },
+        {
+            "type": "rect",
+            "position": {
+                "x": -18.898,
+                "y": -434.072
+            },
+            "stroke": {
+                "opacity": 0
+            },
+            "size": {
+                "x": 28.346,
+                "y": 28.346
+            },
+            "text": {
+                "text": "A",
+                "fontSize": "Large",
+                "showPlaceholderText": true
+            }
+        },
+        {
+            "type": "rect",
+            "position": {
+                "x": 207.874,
+                "y": -283.465
+            },
+            "stroke": {
+                "opacity": 0
+            },
+            "size": {
+                "x": 28.346,
+                "y": 28.346
+            },
+            "text": {
+                "text": "B",
+                "fontSize": "Large",
+                "showPlaceholderText": true
+            }
+        },
+        {
+            "type": "rect",
+            "position": {
+                "x": -18.898,
+                "y": -283.465
+            },
+            "stroke": {
+                "opacity": 0
+            },
+            "size": {
+                "x": 28.346,
+                "y": 28.346
+            },
+            "text": {
+                "text": "D",
+                "fontSize": "Large",
+                "showPlaceholderText": true
+            }
+        },
+        {
+            "type": "rect",
+            "position": {
+                "x": 207.874,
+                "y": -434.072
+            },
+            "stroke": {
+                "opacity": 0
+            },
+            "size": {
+                "x": 28.346,
+                "y": 28.346
+            },
+            "text": {
+                "text": "C",
+                "fontSize": "Large",
+                "showPlaceholderText": true
+            }
+        },
+        {
+            "type": "path",
+            "points": [
+                {
+                    "x": -94.488,
+                    "y": -481.89
+                },
+                {
+                    "x": -94.488,
+                    "y": -406.299
+                }
+            ],
+            "id": "battery1"
+        },
+        {
+            "type": "wire",
+            "points": [
+                {
+                    "x": 57.266,
+                    "y": -434.645
+                },
+                {
+                    "x": 169.506,
+                    "y": -434.645
+                }
+            ],
+            "stroke": {
+                "width": "0.4pt"
+            },
+            "directions": [
+                "-|"
+            ]
+        },
+        {
+            "type": "rect",
+            "position": {
+                "x": 113.386,
+                "y": -444.094
+            },
+            "stroke": {
+                "opacity": 0
+            },
+            "size": {
+                "x": 47.244,
+                "y": 24.769
+            },
+            "text": {
+                "text": "Jumper",
+                "fontSize": "footnotesize",
+                "showPlaceholderText": true
+            }
+        },
+        {
+            "type": "rect",
+            "position": {
+                "x": 75.591,
+                "y": -226.772
+            },
+            "stroke": {
+                "opacity": 0
+            },
+            "size": {
+                "x": 85.04,
+                "y": 37.796
+            },
+            "text": {
+                "text": "Motor",
+                "fontSize": "LARGE",
+                "showPlaceholderText": true
+            }
+        },
+        {
+            "type": "wire",
+            "points": [
+                {
+                    "x": -94.488,
+                    "y": -481.89
+                },
+                {
+                    "x": 18.898,
+                    "y": -529.134
+                },
+                {
+                    "x": 18.898,
+                    "y": -434.646
+                }
+            ],
+            "stroke": {
+                "width": "2pt"
+            },
+            "directions": [
+                "|-",
+                "-|"
+            ]
+        },
+        {
+            "type": "wire",
+            "points": [
+                {
+                    "x": -94.488,
+                    "y": -406.299
+                },
+                {
+                    "x": 170.079,
+                    "y": -122.835
+                },
+                {
+                    "x": 169.506,
+                    "y": -284.038
+                }
+            ],
+            "stroke": {
+                "width": "2pt"
+            },
+            "directions": [
+                "|-",
+                "|-"
+            ]
+        }
+    ]
+}
