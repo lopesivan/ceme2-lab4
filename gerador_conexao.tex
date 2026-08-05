@@ -1,0 +1,219 @@
+\documentclass[tikz,border=8mm]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{
+    calc,
+    positioning
+}
+
+% ------------------------------------------------------------
+% Estilos
+% ------------------------------------------------------------
+\tikzset{
+    painel/.style={
+        line width=1.5pt,
+        line cap=round,
+        line join=round
+    },
+    trilha/.style={
+        line width=3pt,
+        line cap=round,
+        line join=round
+    },
+    borne/.style={
+        circle,
+        draw=black,
+        fill=white,
+        line width=1.5pt,
+        minimum size=8mm,
+        inner sep=0pt
+    },
+    borne terra/.style={
+        circle,
+        draw=red!80!black,
+        fill=white,
+        line width=2.5pt,
+        minimum size=8mm,
+        inner sep=0pt
+    },
+    rotulo/.style={
+        font=\Large
+    },
+    maquina/.style={
+        circle,
+        draw=black,
+        line width=2pt,
+        minimum size=36mm,
+        font=\fontsize{30}{32}\selectfont
+    }
+}
+% ------------------------------------------------------------
+% Símbolo de terra desenhado em TikZ puro
+% ------------------------------------------------------------
+\newcommand{\SimboloTerra}[1]{%
+    \begin{scope}[shift={(#1)}, painel]
+        \draw (0,0.35) -- (0,-0.05);
+        \draw (-0.30,-0.05) -- (0.30,-0.05);
+        \draw (-0.21,-0.18) -- (0.21,-0.18);
+        \draw (-0.11,-0.31) -- (0.11,-0.31);
+    \end{scope}
+}
+
+% ------------------------------------------------------------
+% Painel da máquina CC
+%
+% Argumento:
+%   M = motor
+%   G = gerador
+% ------------------------------------------------------------
+
+\newcommand{\PainelMaquinaCC}[1]{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+    % --------------------------------------------------------
+    % Contorno circular tracejado em torno dos bornes
+    % --------------------------------------------------------
+    \draw[
+        painel,
+        dash pattern=on 12pt off 6pt
+    ]
+        (0,2.25) circle[radius=2.55];
+
+    % --------------------------------------------------------
+    % Coordenadas dos oito bornes
+    % --------------------------------------------------------
+
+    % Linha superior
+    \coordinate (A1) at (-1.35, 3.10);
+    \coordinate (A2) at ( 0.00, 3.10);
+    \coordinate (C1) at ( 1.55, 3.10);
+
+    % Linha intermediária
+    \coordinate (A3) at (-1.35, 1.85);
+    \coordinate (C2) at ( 1.55, 1.85);
+
+    % Linha inferior
+    \coordinate (D1) at (-1.35, 0.45);
+    \coordinate (D2) at ( 0.00, 0.45);
+    \coordinate (B1) at ( 1.55, 0.45);
+
+    % Terra
+    \coordinate (PE) at (-1.35,4.55);
+
+    % --------------------------------------------------------
+    % Trilhas impressas no painel
+    % --------------------------------------------------------
+
+    % Ligação vertical entre os dois bornes do grupo A
+    \draw[trilha]
+        (A1) -- (A3);
+
+    % Ligação vertical entre os dois bornes do lado direito
+    \draw[trilha]
+        (C2) -- (B1);
+
+    % Ligação horizontal inferior
+    \draw[trilha]
+        (D2) -- (B1);
+
+    % Linha externa superior/esquerda até a máquina
+    \draw[trilha]
+        (A1)
+        -- (-4.00,3.10)
+        -- (-4.00,-1.60)
+        -- (-3.20,-1.60);
+
+    % Linha externa superior/direita até a máquina
+    \draw[trilha]
+        (C1)
+        -- (4.00,3.10)
+        -- (4.00,-3.15)
+        -- (2.15,-3.15);
+
+    % Linha proveniente de D1
+    \draw[trilha]
+        (D1)
+        -- (-1.35,-0.65)
+        -- (-0.75,-0.65)
+        -- (-0.75,-3.15)
+        -- (-2.10,-3.15);
+
+    % Linha proveniente de B1
+    \draw[trilha]
+        (B1)
+        -- (1.55,-0.65)
+        -- (-0.75,-0.65);
+
+    % Representação do enrolamento inferior
+    \draw[trilha]
+        (-0.75,-3.15)
+        -- (-0.75,-1.15)
+        -- (2.15,-1.15)
+        -- (2.15,-3.15);
+
+    % --------------------------------------------------------
+    % Bornes
+    % --------------------------------------------------------
+
+    \node[borne] at (A1) {};
+    \node[borne] at (A2) {};
+    \node[borne] at (C1) {};
+
+    \node[borne] at (A3) {};
+    \node[borne] at (C2) {};
+
+    \node[borne] at (D1) {};
+    \node[borne] at (D2) {};
+    \node[borne] at (B1) {};
+
+    \node[borne terra] at (PE) {};
+
+    % --------------------------------------------------------
+    % Identificação dos grupos
+    % --------------------------------------------------------
+
+    \node[rotulo,anchor=east]
+        at ($(A1)+(-0.42,-0.25)$)
+        {$A$};
+
+    \node[rotulo,anchor=west]
+        at ($(C1)+(0.42,-0.25)$)
+        {$C$};
+
+    \node[rotulo,anchor=east]
+        at ($(D1)+(-0.42,0.05)$)
+        {$D$};
+
+    \node[rotulo,anchor=west]
+        at ($(B1)+(0.42,0.05)$)
+        {$B$};
+
+    % --------------------------------------------------------
+    % Símbolo de terra
+    % --------------------------------------------------------
+    \SimboloTerra{-1.35,5.25}
+
+    % --------------------------------------------------------
+    % Símbolo da máquina
+    % --------------------------------------------------------
+    \node[maquina] (maq) at (-3.20,-3.15) {#1};
+
+    % Pequena linha sob a letra, como aparece no painel
+    \draw[painel]
+        ($(maq.center)+(-0.35,-0.50)$)
+        --
+        ($(maq.center)+(0.35,-0.50)$);
+
+\end{tikzpicture}
+}
+
+\begin{document}
+
+% Motor
+\PainelMaquinaCC{M}
+
+\qquad
+
+% Gerador
+\PainelMaquinaCC{G}
+
+\end{document}
